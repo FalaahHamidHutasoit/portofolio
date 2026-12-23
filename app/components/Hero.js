@@ -43,7 +43,7 @@ export default function Hero() {
 
             <div className="mt-8 grid gap-8 sm:grid-cols-[1fr_auto] sm:items-end">
               <div>
-                <h2 className="mb-3 text-2xl font-extrabold tracking-tight">Web Developer</h2>
+                <h2 className="mb-3 text-2xl font-extrabold tracking-tight">Web & Mobile Developer</h2>
                 <p className="max-w-xl leading-relaxed text-[#45413a]">
                   Mahasiswa Manajemen Informatika yang suka membangun aplikasi web yang rapi, aman, dan nyaman dipakai,
                   dari tampilan sampai database.

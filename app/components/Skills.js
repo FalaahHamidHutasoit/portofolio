@@ -3,28 +3,28 @@ import { motion } from "framer-motion";
 
 export default function Skills() {
   const categories = [
-    {
-      title: "Web Development",
-      icon: "fas fa-code",
-      items: ["PHP", "CodeIgniter 4 (MVC)", "Next.js & React", "Tailwind CSS"],
-      usedInLabel: "Dipakai di",
-      usedIn: "RELASKA • Sistem POS • Finance Tracker • Futsal Booking",
-    },
-    {
-      title: "Databases & Storage",
-      icon: "fas fa-database",
-      items: ["MySQL", "Database Design", "Query Optimization", "CRUD Architecture"],
-      usedInLabel: "Dipakai di",
-      usedIn: "Proyek-proyek web • Sertifikat BNSP Database Administrator (2025)",
-    },
-    {
-      title: "Cyber Security & Tools",
-      icon: "fas fa-shield-alt",
-      items: ["Network Security", "Vulnerability Assessment", "Wireshark Monitoring", "Git & GitHub"],
-      usedInLabel: "Konteks",
-      usedIn: "Tools belajar matkul Semester 3 • Git & GitHub dipakai di semua proyek",
-    },
-  ];
+  {
+    title: "Web & Mobile Development",
+    icon: "fas fa-code",
+    items: ["PHP", "CodeIgniter 4 (MVC)", "Next.js & React", "Tailwind CSS", "React Native & Expo", "TypeScript"],
+    usedInLabel: "Dipakai di",
+    usedIn: "RELASKA • Taskly • Sistem POS • Finance Tracker • Futsal Booking",
+  },
+  {
+    title: "Databases & Storage",
+    icon: "fas fa-database",
+    items: ["MySQL", "Supabase", "Database Design", "Query Optimization", "CRUD Architecture"],
+    usedInLabel: "Dipakai di",
+    usedIn: "Proyek-proyek web • Taskly (Supabase) • Sertifikat BNSP Database Administrator (2025)",
+  },
+  {
+    title: "Cyber Security & Tools",
+    icon: "fas fa-shield-alt",
+    items: ["Network Security", "Vulnerability Assessment", "Wireshark Monitoring", "Git & GitHub"],
+    usedInLabel: "Konteks",
+    usedIn: "Tools belajar matkul Semester 3 • Git & GitHub dipakai di semua proyek",
+  },
+];
 
   return (
     <section id="skills" className="bg-[#ebe3d2] py-20 sm:py-24">

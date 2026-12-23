@@ -17,7 +17,7 @@ export default function About() {
     },
     {
       kicker: "Lagi fokus ke apa",
-      text: "Sekarang gua mahasiswa Manajemen Informatika di Politeknik LP3I Jakarta, lagi mendalami web development dan database. Terbuka buat magang, proyek, atau kolaborasi — yang penting bisa belajar dan hasilnya kepakai beneran.",
+      text: "Sekarang gua mahasiswa Manajemen Informatika di Politeknik LP3I Jakarta, lagi mendalami web & mobile development dan database. Terbuka buat peluang kerja, proyek, atau kolaborasi — yang penting bisa belajar dan hasilnya kepakai beneran.",
     },
   ];
 
@@ -76,7 +76,7 @@ export default function About() {
             <div className="border border-[#111111] bg-[#111111] p-6 text-[#f3eee3] shadow-[8px_8px_0_#2457ff] sm:p-7">
               <p className="mb-2 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#7d9bff]">Sekarang</p>
               <p className="text-xl font-extrabold leading-tight">Mahasiswa MI — Politeknik LP3I Jakarta</p>
-              <p className="mt-2 text-sm leading-relaxed text-white/65">Terbuka buat magang, proyek, dan kolaborasi.</p>
+              <p className="mt-2 text-sm leading-relaxed text-white/65">Terbuka buat peluang kerja, proyek, dan kolaborasi.</p>
             </div>
 
             <h3 className="mb-2 mt-10 font-mono text-[11px] font-bold uppercase tracking-[0.2em]">

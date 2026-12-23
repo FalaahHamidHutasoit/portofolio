@@ -1,12 +1,15 @@
 export default function TechStack() {
   const techList = [
-    { name: "PHP", role: "backend", icon: "fab fa-php" },
-    { name: "MySQL", role: "backend", icon: "fas fa-database" },
-    { name: "CodeIgniter 4", role: "backend", icon: "fas fa-fire" },
-    { name: "Next.js", role: "frontend", icon: "fab fa-react" },
-    { name: "Tailwind CSS", role: "frontend", icon: "fab fa-css3-alt" },
-    { name: "Git & GitHub", role: "tools", icon: "fab fa-github" },
-  ];
+  { name: "PHP", role: "backend", icon: "fab fa-php" },
+  { name: "MySQL", role: "backend", icon: "fas fa-database" },
+  { name: "CodeIgniter 4", role: "backend", icon: "fas fa-fire" },
+  { name: "Next.js", role: "frontend", icon: "fab fa-react" },
+  { name: "Tailwind CSS", role: "frontend", icon: "fab fa-css3-alt" },
+  { name: "React Native", role: "mobile", icon: "fas fa-mobile-screen-button" },
+  { name: "TypeScript", role: "mobile", icon: "fas fa-code" },
+  { name: "Supabase", role: "backend", icon: "fas fa-bolt" },
+  { name: "Git & GitHub", role: "tools", icon: "fab fa-github" },
+];
 
   const marqueeItems = [...techList, ...techList, ...techList, ...techList];
 

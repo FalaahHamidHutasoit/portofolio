@@ -1,13 +1,13 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "Falaah Hamid Hutasoit | Web Developer",
+  title: "Falaah Hamid Hutasoit | Web & Mobile Developer",
   description:
-    "Portofolio Falaah Hamid Hutasoit, Web Developer dari Jakarta. PHP, CodeIgniter 4, MySQL, dan Next.js.",
+    "Portofolio Falaah Hamid Hutasoit, Web & Mobile Developer dari Jakarta. PHP, CodeIgniter 4, MySQL, Next.js, React Native, dan Supabase.",
   openGraph: {
-    title: "Falaah Hamid Hutasoit | Web Developer",
+    title: "Falaah Hamid Hutasoit | Web & Mobile Developer",
     description:
-      "Lihat project, skill, dan sertifikasi Falaah Hamid Hutasoit, Web Developer dari Jakarta.",
+      "Lihat project, skill, dan sertifikasi Falaah Hamid Hutasoit, Web & Mobile Developer dari Jakarta.",
     type: "website",
     locale: "id_ID",
   },
