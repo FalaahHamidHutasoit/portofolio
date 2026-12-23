@@ -53,118 +53,120 @@ export default function Contact() {
   };
 
   const inputClass =
-    "w-full px-4 py-3 rounded-xl border border-white/10 focus:outline-none focus:ring-2 focus:ring-blue-500 bg-[#071022] text-slate-100 placeholder:text-slate-500";
+    "w-full border border-[#111111] bg-[#f8f4ea] px-4 py-3.5 text-[#111111] placeholder:text-[#8a8478] focus:outline-none focus:ring-2 focus:ring-[#2457ff]";
 
   return (
-    <section id="contact" className="relative bg-[#050b1e] overflow-hidden flex flex-col justify-between">
-      <div className="absolute top-20 left-[-10%] w-[500px] h-[500px] bg-blue-600/25 rounded-full filter blur-3xl opacity-70 z-0 pointer-events-none"></div>
-
-      <div className="relative z-10 pt-24 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex-grow w-full">
-        {/* Header — rata kiri, bukan template tengah, bahasanya kayak ngomong */}
-        <div className="mb-12 lg:mb-16 max-w-3xl">
-          <p className="font-mono text-xs sm:text-sm text-blue-400 tracking-wider mb-3">hubungi saya</p>
-          <h2 className="text-4xl sm:text-5xl font-extrabold text-slate-100 leading-[1.05] tracking-tight mb-4">
-            Ngobrol dulu,
-            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400">
-              nggak harus jadi proyek.
-            </span>
-          </h2>
-          <p className="text-slate-400 leading-relaxed">
-            Punya tawaran magang, ide proyek, atau sekadar mau nanya soal code? Chat aja — nggak ada
-            kewajiban, nggak ada formalitas. Kalau cocok baru lanjut, kalau nggak ya udah, tetap kenalan.
+    <section id="contact" className="flex flex-col justify-between overflow-hidden bg-[#f3eee3]">
+      <div className="mx-auto w-full max-w-7xl flex-grow px-4 pb-20 pt-20 sm:px-6 sm:pt-24 lg:px-8">
+        <div className="mb-12 grid gap-6 border-t-2 border-[#111111] pt-5 lg:mb-16 lg:grid-cols-12">
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#2457ff] lg:col-span-3">
+            05 — Hubungi saya
           </p>
+          <div className="lg:col-span-9">
+            <h2 className="max-w-4xl text-4xl font-black leading-[0.98] tracking-[-0.04em] sm:text-6xl">
+              Ngobrol dulu, <span className="text-[#2457ff]">nggak harus jadi proyek.</span>
+            </h2>
+            <p className="mt-5 max-w-2xl leading-relaxed text-[#45413a]">
+              Punya tawaran magang, ide proyek, atau sekadar mau nanya soal code? Chat aja — nggak ada
+              kewajiban, nggak ada formalitas. Kalau cocok baru lanjut, kalau nggak ya udah, tetap kenalan.
+            </p>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-          {/* KIRI (5 kolom): kontak langsung — WA gede di atas, bukan form dulu */}
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
           <motion.div
-            initial={{ x: -60, opacity: 0 }}
+            initial={{ x: -40, opacity: 0 }}
             whileInView={{ x: 0, opacity: 1 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="lg:col-span-5 flex flex-col gap-6"
+            transition={{ duration: 0.7, ease: "easeOut" }}
+            className="flex flex-col gap-6 lg:col-span-5"
           >
-            {/* Tombol WhatsApp besar */}
             <a
               href={`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("Halo Falaah, aku lihat portofoliomu!")}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="group block bg-emerald-500 hover:bg-emerald-600 rounded-3xl p-6 sm:p-7 text-white shadow-lg shadow-emerald-500/30 transition-all hover:-translate-y-1"
+              className="group block border border-[#111111] bg-[#111111] p-6 text-[#f3eee3] shadow-[8px_8px_0_#2457ff] transition-transform hover:-translate-y-1 sm:p-7"
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <p className="font-mono text-[11px] tracking-wider text-emerald-100/80 mb-1">PALING CEPAT DIBALAS</p>
-                  <p className="text-2xl font-extrabold leading-tight">Chat di WhatsApp</p>
-                  <p className="text-emerald-100 text-sm mt-1">Biasanya dibalas &lt; 24 jam • WIB (Jakarta)</p>
+                  <p className="mb-2 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#7d9bff]">
+                    Paling cepat dibalas
+                  </p>
+                  <p className="text-3xl font-black uppercase leading-none tracking-tight">Chat di WhatsApp</p>
+                  <p className="mt-3 text-sm text-white/65">Biasanya dibalas &lt; 24 jam • WIB (Jakarta)</p>
                 </div>
-                <span className="w-12 h-12 shrink-0 rounded-full bg-white/15 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#2457ff] text-2xl transition-transform group-hover:scale-110">
                   <i className="fab fa-whatsapp"></i>
                 </span>
               </div>
-              <p className="mt-4 font-mono text-sm text-emerald-100/90">+62 813-4210-2246 →</p>
+              <p className="mt-6 border-t border-white/20 pt-4 font-mono text-sm">+62 813-4210-2246 →</p>
             </a>
 
-            {/* Email + lokasi, ringkas */}
-            <div className="bg-[#0b1836] border border-white/10 rounded-3xl p-6 space-y-4">
-              <a href={`mailto:${EMAIL}`} className="flex items-center gap-4 group">
-                <div className="w-11 h-11 rounded-full bg-blue-500/10 text-blue-400 flex items-center justify-center shrink-0 group-hover:bg-blue-500 group-hover:text-white transition-colors">
+            <div className="border border-[#111111] bg-[#f8f4ea] p-6">
+              <a href={`mailto:${EMAIL}`} className="group flex items-center gap-4">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#111111] text-[#2457ff] transition-colors group-hover:bg-[#2457ff] group-hover:text-white">
                   <i className="fas fa-envelope"></i>
-                </div>
-                <div className="min-w-0">
-                  <p className="text-xs text-slate-500 font-semibold">Email — kalau mau yang formal</p>
-                  <p className="font-bold text-slate-100 group-hover:text-blue-400 transition-colors break-all text-sm sm:text-base">{EMAIL}</p>
-                </div>
+                </span>
+                <span className="min-w-0">
+                  <span className="block font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#6b665c]">
+                    Email — kalau mau yang formal
+                  </span>
+                  <span className="block break-all text-sm font-bold group-hover:text-[#2457ff] sm:text-base">{EMAIL}</span>
+                </span>
               </a>
-              <div className="flex items-center gap-4">
-                <div className="w-11 h-11 rounded-full bg-rose-500/10 text-rose-400 flex items-center justify-center shrink-0">
+
+              <div className="mt-5 flex items-center gap-4 border-t border-[#111111]/25 pt-5">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#111111] text-[#2457ff]">
                   <i className="fas fa-map-marker-alt"></i>
-                </div>
+                </span>
                 <div>
-                  <p className="text-xs text-slate-500 font-semibold">Lokasi</p>
-                  <p className="font-bold text-slate-100 text-sm sm:text-base">Jakarta, Indonesia</p>
+                  <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#6b665c]">Lokasi</p>
+                  <p className="text-sm font-bold sm:text-base">Jakarta, Indonesia</p>
                 </div>
               </div>
-              <div className="flex items-center gap-3 pt-2 border-t border-white/10">
-                <span className="text-sm text-slate-400">Mampir juga ke:</span>
-                <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Falaah" className="w-10 h-10 rounded-full bg-[#071022] border border-white/10 flex items-center justify-center text-slate-300 hover:bg-blue-500 hover:text-white hover:border-blue-500 transition-all"><i className="fab fa-linkedin-in"></i></a>
-                <a href={GITHUB} target="_blank" rel="noopener noreferrer" aria-label="GitHub Falaah" className="w-10 h-10 rounded-full bg-[#071022] border border-white/10 flex items-center justify-center text-slate-300 hover:bg-slate-100 hover:text-slate-900 hover:border-slate-100 transition-all"><i className="fab fa-github"></i></a>
+
+              <div className="mt-5 flex items-center gap-3 border-t border-[#111111]/25 pt-5">
+                <span className="text-sm text-[#45413a]">Mampir juga ke:</span>
+                <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Falaah" className="flex h-10 w-10 items-center justify-center rounded-full border border-[#111111] transition-colors hover:bg-[#2457ff] hover:text-white">
+                  <i className="fab fa-linkedin-in"></i>
+                </a>
+                <a href={GITHUB} target="_blank" rel="noopener noreferrer" aria-label="GitHub Falaah" className="flex h-10 w-10 items-center justify-center rounded-full border border-[#111111] transition-colors hover:bg-[#111111] hover:text-white">
+                  <i className="fab fa-github"></i>
+                </a>
               </div>
             </div>
 
-            {/* Setelah lu chat, terus gimana? */}
-            <div className="px-1">
-              <p className="font-mono text-[11px] tracking-wider text-slate-500 mb-3">SETELAH LU CHAT:</p>
-              <ol className="space-y-2 text-sm text-slate-300">
-                <li className="flex gap-3"><span className="font-mono text-blue-400 font-bold">01</span> Lu kirim pesan — lewat WA atau form di sebelah.</li>
-                <li className="flex gap-3"><span className="font-mono text-blue-400 font-bold">02</span> Gua balas, biasanya &lt; 24 jam.</li>
-                <li className="flex gap-3"><span className="font-mono text-blue-400 font-bold">03</span> Ngobrol santai dulu, lanjut kalau cocok.</li>
+            <div>
+              <p className="mb-3 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#6b665c]">Setelah lu chat:</p>
+              <ol className="border-b border-[#111111]/40">
+                <li className="flex gap-4 border-t border-[#111111]/40 py-3 text-sm"><span className="font-mono font-bold text-[#2457ff]">01</span> Lu kirim pesan — lewat WA atau form di sebelah.</li>
+                <li className="flex gap-4 border-t border-[#111111]/40 py-3 text-sm"><span className="font-mono font-bold text-[#2457ff]">02</span> Gua balas, biasanya &lt; 24 jam.</li>
+                <li className="flex gap-4 border-t border-[#111111]/40 py-3 text-sm"><span className="font-mono font-bold text-[#2457ff]">03</span> Ngobrol santai dulu, lanjut kalau cocok.</li>
               </ol>
             </div>
           </motion.div>
 
-          {/* KANAN (7 kolom): form yang disederhanakan — cuma nama + pesan, topik tinggal ketuk */}
           <motion.div
-            initial={{ x: 60, opacity: 0 }}
+            initial={{ x: 40, opacity: 0 }}
             whileInView={{ x: 0, opacity: 1 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="lg:col-span-7 bg-[#0b1836] p-6 sm:p-8 md:p-10 rounded-3xl shadow-[0_8px_30px_rgba(0,0,0,0.3)] border border-white/10"
+            transition={{ duration: 0.7, ease: "easeOut" }}
+            className="border border-[#111111] bg-[#f8f4ea] p-6 shadow-[8px_8px_0_rgba(17,17,17,0.9)] sm:p-8 md:p-10 lg:col-span-7"
           >
-            <h3 className="text-xl font-bold text-slate-100 mb-1">Atau tulis di sini, gua yang samperin</h3>
-            <p className="text-sm text-slate-400 mb-6">Pilih topiknya dulu, pesannya keisi sendiri — tinggal kirim.</p>
+            <h3 className="text-2xl font-black uppercase tracking-tight">Atau tulis di sini, gua yang samperin</h3>
+            <p className="mb-7 mt-2 text-sm text-[#6b665c]">Pilih topiknya dulu, pesannya keisi sendiri — tinggal kirim.</p>
 
-            {/* Chip topik */}
-            <div className="flex flex-wrap gap-2 mb-6">
+            <div className="mb-6 flex flex-wrap gap-2">
               {TOPICS.map((topic) => (
                 <button
                   key={topic.label}
                   type="button"
                   onClick={() => pickTopic(topic)}
                   aria-pressed={form.subject === topic.subject}
-                  className={`px-4 py-2 rounded-full text-sm font-semibold border transition-all cursor-pointer ${
+                  className={`cursor-pointer rounded-full border border-[#111111] px-4 py-2 text-sm font-bold transition-colors ${
                     form.subject === topic.subject
-                      ? "bg-blue-500 border-blue-500 text-white shadow-lg shadow-blue-500/30"
-                      : "bg-[#071022] border-white/10 text-slate-300 hover:border-blue-500 hover:text-blue-300"
+                      ? "bg-[#2457ff] text-white"
+                      : "bg-transparent hover:bg-[#111111] hover:text-white"
                   }`}
                 >
                   {topic.label}
@@ -172,25 +174,25 @@ export default function Contact() {
               ))}
             </div>
             {form.subject && (
-              <p className="font-mono text-xs text-blue-400 mb-6">Topik: {form.subject}</p>
+              <p className="mb-6 font-mono text-xs font-semibold text-[#2457ff]">Topik: {form.subject}</p>
             )}
 
             <form className="space-y-5" onSubmit={sendWhatsApp}>
               <div>
-                <label htmlFor="name" className="block text-sm font-medium text-slate-300 mb-2">Nama kamu</label>
+                <label htmlFor="name" className="mb-2 block font-mono text-[10px] font-bold uppercase tracking-[0.18em]">Nama kamu</label>
                 <input id="name" name="name" type="text" value={form.name} onChange={handleChange} className={inputClass} placeholder="Siapa nih yang mau ngobrol?" required />
               </div>
               <div>
-                <label htmlFor="message" className="block text-sm font-medium text-slate-300 mb-2">Pesan</label>
+                <label htmlFor="message" className="mb-2 block font-mono text-[10px] font-bold uppercase tracking-[0.18em]">Pesan</label>
                 <textarea id="message" name="message" rows="4" value={form.message} onChange={handleChange} className={inputClass} placeholder="Halo Falaah, aku mau cerita soal..." required></textarea>
               </div>
-              <p className="text-xs text-slate-500">Pesanmu nggak disimpan di mana-mana — langsung kebuka WhatsApp / email lu.</p>
+              <p className="text-xs text-[#6b665c]">Pesanmu nggak disimpan di mana-mana — langsung kebuka WhatsApp / email lu.</p>
 
-              <div className="flex flex-col sm:flex-row gap-3">
-                <button type="submit" className="flex-1 bg-green-600 text-white font-bold py-4 rounded-xl hover:bg-green-700 transition-all shadow-lg shadow-green-500/30">
+              <div className="flex flex-col gap-3 sm:flex-row">
+                <button type="submit" className="flex-1 rounded-full bg-[#111111] py-4 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#2457ff]">
                   <i className="fab fa-whatsapp mr-2"></i> Kirim via WhatsApp
                 </button>
-                <button type="button" onClick={sendEmail} className="flex-1 bg-blue-600 text-white font-bold py-4 rounded-xl hover:bg-blue-700 transition-all shadow-lg shadow-blue-500/30">
+                <button type="button" onClick={sendEmail} className="flex-1 rounded-full border border-[#111111] py-4 font-mono text-[11px] font-bold uppercase tracking-[0.14em] transition-colors hover:bg-[#111111] hover:text-white">
                   <i className="fas fa-paper-plane mr-2"></i> Kirim via Email
                 </button>
               </div>
@@ -199,11 +201,10 @@ export default function Contact() {
         </div>
       </div>
 
-      <footer className="relative z-20 w-full bg-[#03081a] py-8 border-t border-white/10 mt-auto">
-        <div className="max-w-6xl mx-auto px-4 text-center">
-          <p className="text-slate-400 text-sm font-medium tracking-wide">
-            Falaah Hamid Hutasoit &copy; {new Date().getFullYear()}
-          </p>
+      <footer className="mt-auto w-full bg-[#111111] py-8 text-[#f3eee3]">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 text-center font-mono text-[11px] uppercase tracking-[0.16em] sm:flex-row sm:px-6 sm:text-left lg:px-8">
+          <p className="font-sans text-lg font-black normal-case tracking-tight">FALAAH <sup className="font-mono text-[9px]">©{new Date().getFullYear()}</sup></p>
+          <p className="text-white/55">Dibuat oleh Falaah — Jakarta, Indonesia</p>
         </div>
       </footer>
     </section>

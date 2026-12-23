@@ -6,159 +6,139 @@ export default function Hero() {
   ];
 
   const stats = [
-    { value: "6+", label: "Projects" },
+    { value: "7", label: "Projects" },
     { value: "2", label: "Sertifikasi BNSP" },
     { value: "1", label: "Konferensi Internasional" },
   ];
 
-  // Chip melayang di sekitar kartu foto — ditaruh di tepi bawah/samping,
-  // bukan di area wajah (foto portrait, wajah di bagian atas).
-  const floatingChips = [
-    { label: "PHP", className: "top-1/2 -left-2 sm:-left-4", anim: "animate-float" },
-    { label: "MySQL", className: "top-2/3 -right-2 sm:-right-4", anim: "animate-float-slow" },
-    { label: "Next.js", className: "bottom-4 -left-3 sm:-left-5", anim: "animate-float" },
+  const selectedWork = [
+    { index: "01", title: "RELASKA", type: "E-Commerce" },
+    { index: "02", title: "TASKLY", type: "Mobile App" },
+    { index: "03", title: "FUTSAL BOOKING", type: "Web System" },
   ];
 
   return (
-    <section id="home" className="min-h-screen flex items-center pt-32 pb-16 relative overflow-hidden bg-[#050b1e]">
-      {/* Latar: grid halus + glow atas (no. 6) — grid memudar ke bawah */}
-      <div
-        className="absolute inset-0 z-0"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(96,165,250,0.10) 1px, transparent 1px), linear-gradient(90deg, rgba(96,165,250,0.10) 1px, transparent 1px)",
-          backgroundSize: "28px 28px",
-          maskImage: "linear-gradient(to bottom, black 0%, black 55%, transparent 95%)",
-          WebkitMaskImage: "linear-gradient(to bottom, black 0%, black 55%, transparent 95%)",
-        }}
-      ></div>
-      <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] max-w-none h-[420px] bg-blue-600/30 rounded-full filter blur-3xl z-0 pointer-events-none"></div>
-      <div className="absolute -top-20 -right-20 w-[480px] h-[480px] bg-blue-600/40 rounded-full filter blur-3xl z-0 pointer-events-none"></div>
-      <div className="absolute bottom-0 -left-20 w-[360px] h-[360px] bg-cyan-500/25 rounded-full filter blur-3xl z-0 pointer-events-none"></div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
-        {/* Label mono + status */}
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-4 sm:mb-6">
-          <p className="font-mono text-xs sm:text-sm text-blue-400 tracking-wider"> portfolio — 2026</p>
-          <span className="inline-flex items-center gap-2 font-mono text-xs sm:text-sm text-emerald-400">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-            </span>
-            Available to work
-          </span>
-        </div>
-
-        {/* Headline raksasa selebar container */}
-        <h1 className="font-extrabold tracking-tight leading-[0.95] text-slate-100 mb-10 sm:mb-14">
-          <span className="block text-[11vw] sm:text-7xl lg:text-8xl">FALAAH HAMID</span>
-          <span className="block text-[11vw] sm:text-7xl lg:text-8xl text-outline">HUTASOIT</span>
-        </h1>
-
-        {/* Baris 12 kolom: teks 7 — foto 5 */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          {/* Kiri: peran, bio, tombol, sosial, statistik */}
+    <section id="home" className="relative overflow-hidden bg-[#f3eee3] pb-14 pt-28 sm:pt-32">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400">
-              Web Developer
-            </h2>
+            <div className="mb-6 flex flex-wrap items-center gap-x-5 gap-y-2">
+              <p className="flex items-center gap-3 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#111111]">
+                <span className="h-px w-8 bg-[#2457ff]"></span>
+                Web & Mobile Developer
+              </p>
+              <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#2457ff]">
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#2457ff] opacity-60"></span>
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[#2457ff]"></span>
+                </span>
+                Available to work
+              </span>
+            </div>
 
-            <p className="text-slate-400 mb-8 max-w-xl leading-relaxed text-sm sm:text-base">
-              Mahasiswa Manajemen Informatika yang suka membangun aplikasi web yang rapi, aman, dan nyaman dipakai,
-              dari tampilan sampai database.
-            </p>
+            <h1 className="font-black uppercase leading-[0.86] tracking-[-0.055em] text-[#111111]">
+              <span className="block text-[17vw] sm:text-8xl lg:text-[7.5rem] xl:text-[8.5rem]">Falaah</span>
+              <span className="block text-[17vw] text-[#2457ff] sm:text-8xl lg:text-[7.5rem] xl:text-[8.5rem]">Hamid</span>
+            </h1>
 
-            <div className="flex flex-col sm:flex-row gap-4 mb-8">
+            <div className="mt-8 grid gap-8 sm:grid-cols-[1fr_auto] sm:items-end">
+              <div>
+                <h2 className="mb-3 text-2xl font-extrabold tracking-tight">Web Developer</h2>
+                <p className="max-w-xl leading-relaxed text-[#45413a]">
+                  Mahasiswa Manajemen Informatika yang suka membangun aplikasi web yang rapi, aman, dan nyaman dipakai,
+                  dari tampilan sampai database.
+                </p>
+              </div>
+              <p className="hidden font-mono text-[11px] font-semibold uppercase leading-relaxed tracking-[0.18em] text-[#6b665c] sm:block">
+                Portfolio
+                <span className="block">2024 — 2026</span>
+              </p>
+            </div>
+
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a
                 href="#projects"
-                className="px-8 py-3.5 bg-blue-500 text-white font-semibold rounded-xl shadow-lg shadow-blue-500/40 hover:bg-blue-600 hover:-translate-y-1 transition-all duration-300 flex items-center justify-center gap-2"
+                className="flex items-center justify-center gap-2 rounded-full bg-[#111111] px-7 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#2457ff]"
               >
-                <i className="fas fa-layer-group"></i> Lihat Project
+                Lihat Project <span aria-hidden="true">↗</span>
               </a>
               <a
                 href="/CV FALAAH.pdf"
                 download="CV FALAAH.pdf"
-                className="px-8 py-3.5 rounded-xl bg-[#0b1836] text-slate-100 font-semibold border border-white/10 hover:border-blue-500 hover:text-blue-300 transition-all flex items-center justify-center gap-2"
+                className="flex items-center justify-center gap-2 rounded-full border border-[#111111] px-7 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.14em] transition-colors hover:bg-[#111111] hover:text-white"
               >
-                <i className="fas fa-download"></i> Download CV
+                Download CV <i className="fas fa-download text-[10px]"></i>
               </a>
             </div>
 
-            {/* Sosial + ajakan kontak */}
-            <div className="flex items-center gap-4 mb-10">
-              {socials.map((s) => (
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              {socials.map((social) => (
                 <a
-                  key={s.label}
-                  href={s.href}
+                  key={social.label}
+                  href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={s.label}
-                  className="w-11 h-11 rounded-full bg-[#0b1836] border border-white/10 shadow-sm flex items-center justify-center text-slate-300 hover:bg-blue-500 hover:text-white hover:border-blue-500 transition-all"
+                  aria-label={social.label}
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-[#111111] transition-colors hover:bg-[#2457ff] hover:text-white"
                 >
-                  <i className={s.icon}></i>
+                  <i className={social.icon}></i>
                 </a>
               ))}
-              <a href="#contact" className="text-sm font-semibold text-slate-400 hover:text-blue-400 transition-colors">
-                Atau langsung <span className="underline underline-offset-4">hubungi saya →</span>
+              <a href="#contact" className="ml-1 text-sm font-semibold underline decoration-[#2457ff] decoration-2 underline-offset-4 hover:text-[#2457ff]">
+                Atau langsung hubungi saya →
               </a>
             </div>
 
-            {/* Statistik — angka yang sama seperti di About */}
-            <div className="flex flex-wrap gap-x-8 gap-y-3 border-t border-white/10 pt-6 font-mono">
-              {stats.map((s) => (
-                <span key={s.label} className="flex items-baseline gap-2">
-                  <span className="text-xl sm:text-2xl font-semibold text-slate-100">{s.value}</span>
-                  <span className="text-xs sm:text-sm text-slate-400">{s.label}</span>
-                </span>
+            <div className="mt-10 grid grid-cols-3 border-y border-[#111111]">
+              {stats.map((stat, index) => (
+                <div key={stat.label} className={`py-5 pr-3 ${index > 0 ? "border-l border-[#111111] pl-4 sm:pl-6" : ""}`}>
+                  <p className="text-3xl font-black tracking-tight sm:text-4xl">{stat.value}</p>
+                  <p className="mt-1 font-mono text-[10px] font-semibold uppercase leading-relaxed tracking-[0.14em] text-[#6b665c] sm:text-[11px]">
+                    {stat.label}
+                  </p>
+                </div>
               ))}
             </div>
           </div>
 
-          {/* Kanan: foto portrait (bukan lingkaran) */}
-          <div className="lg:col-span-5 flex justify-center lg:justify-end">
-            <div className="relative w-full max-w-[320px] sm:max-w-sm lg:rotate-2">
-              <div className="absolute inset-0 bg-gradient-to-tr from-blue-600 to-cyan-400 rounded-3xl blur-2xl opacity-40 animate-pulse"></div>
-
-              <div className="relative rounded-3xl bg-gradient-to-br from-blue-500 to-cyan-400 p-1.5 shadow-2xl shadow-blue-500/30 group">
-                <div className="relative rounded-[calc(1.5rem-6px)] bg-[#0b1836] overflow-hidden aspect-[3/4]">
-                  <img
-                    src="/falaah.jpg"
-                    alt="Foto Falaah Hamid Hutasoit"
-                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute bottom-3 left-3 bg-[#050b1e]/85 backdrop-blur-md border border-white/10 px-3 py-1.5 rounded-full flex items-center gap-2 shadow-lg">
-                    <span className="relative flex h-2.5 w-2.5">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                      <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500"></span>
-                    </span>
-                    <span className="text-[11px] font-bold text-slate-100">Available to work</span>
-                  </div>
-                </div>
+          <div className="relative lg:col-span-5 lg:pt-4">
+            <span className="absolute -top-7 right-2 text-3xl font-light text-[#2457ff]" aria-hidden="true">✳</span>
+            <div className="relative mx-auto w-full max-w-[430px] rotate-1">
+              <div className="absolute inset-0 translate-x-3 translate-y-3 bg-[#2457ff]" aria-hidden="true"></div>
+              <div className="relative aspect-[4/5] overflow-hidden border border-[#111111] bg-[#ddd4c3]">
+                <img
+                  src="/falaah.jpg"
+                  alt="Foto Falaah Hamid Hutasoit"
+                  className="h-full w-full object-cover object-top transition-transform duration-500 hover:scale-[1.03]"
+                />
               </div>
-
-              {/* Chip teknologi melayang */}
-              {floatingChips.map((chip) => (
-                <span
-                  key={chip.label}
-                  className={`absolute ${chip.className} ${chip.anim} z-10 px-3 py-1.5 rounded-full bg-[#0b1836]/90 backdrop-blur-md border border-blue-500/30 text-xs font-mono font-medium text-blue-300 shadow-lg shadow-blue-500/20`}
-                >
-                  {chip.label}
-                </span>
-              ))}
             </div>
+            <p className="mx-auto mt-6 flex max-w-[430px] items-center gap-3 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#45413a] sm:text-[11px]">
+              <span className="h-px w-8 bg-[#111111]"></span>
+              Falaah Hamid Hutasoit — Jakarta
+            </p>
           </div>
         </div>
 
-        {/* Strip terminal — selebar container */}
-        <div className="mt-12 sm:mt-16 text-left rounded-2xl bg-[#071022] border border-white/10 shadow-lg shadow-blue-500/10 overflow-hidden">
-          <div className="flex items-center gap-1.5 px-4 py-2.5 border-b border-white/10">
-            <span className="w-2.5 h-2.5 rounded-full bg-red-500/80"></span>
-            <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span>
-            <span className="ml-2 font-mono text-[11px] text-slate-500">developer.js</span>
-            <span className="ml-auto font-mono text-[11px] text-slate-500 hidden sm:block">$ npm run dev</span>
+        <div className="mt-16 border-t-2 border-[#111111]">
+          <div className="flex items-center justify-between py-3 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] sm:text-[11px]">
+            <span className="flex items-center gap-2"><span className="h-px w-5 bg-[#2457ff]"></span> Selected Work</span>
+            <span>(2024 — 2026)</span>
           </div>
-          <pre className="px-4 py-3 font-mono text-[12px] sm:text-[13px] leading-relaxed text-slate-300 overflow-x-auto"><code><span className="text-blue-400">const</span> developer = {"{"}{"\n"}  stack: [<span className="text-cyan-300">&quot;PHP&quot;</span>, <span className="text-cyan-300">&quot;CodeIgniter 4&quot;</span>, <span className="text-cyan-300">&quot;MySQL&quot;</span>, <span className="text-cyan-300">&quot;Next.js&quot;</span>],{"\n"}  focus: <span className="text-cyan-300">&quot;web + database + security&quot;</span>{"\n"}{"}"};</code></pre>
+          {selectedWork.map((work) => (
+            <a
+              key={work.index}
+              href="#projects"
+              className="group grid grid-cols-[42px_1fr_auto] items-center gap-3 border-t border-[#111111]/40 py-4 transition-colors hover:bg-[#111111] hover:px-3 hover:text-white sm:grid-cols-[70px_1fr_auto_40px]"
+            >
+              <span className="font-mono text-xs">{work.index}</span>
+              <span className="text-lg font-extrabold uppercase tracking-tight sm:text-2xl">
+                {work.title} <span className="font-medium text-[#6b665c] group-hover:text-white/60">— {work.type}</span>
+              </span>
+              <span className="hidden font-mono text-[10px] uppercase tracking-[0.16em] sm:block">View</span>
+              <span className="text-right text-xl transition-transform group-hover:translate-x-1 group-hover:-translate-y-1">↗</span>
+            </a>
+          ))}
         </div>
       </div>
     </section>

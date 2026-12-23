@@ -14,7 +14,6 @@ export default function Navbar() {
   const [active, setActive] = useState("home");
   const [scrolled, setScrolled] = useState(false);
 
-  // Tandai menu aktif sesuai section yang sedang terlihat
   useEffect(() => {
     const ids = [...menuItems.map((m) => m.id), "contact"];
     const observer = new IntersectionObserver(
@@ -32,7 +31,6 @@ export default function Navbar() {
     return () => observer.disconnect();
   }, []);
 
-  // Bayangan navbar hanya muncul setelah di-scroll
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
     onScroll();
@@ -41,77 +39,79 @@ export default function Navbar() {
   }, []);
 
   const linkClass = (id) =>
-    `relative font-medium transition-colors text-sm uppercase tracking-wide pb-1 ${
-      active === id ? "text-blue-400" : "text-slate-300 hover:text-blue-400"
+    `relative pb-1 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] transition-colors ${
+      active === id ? "text-[#2457ff]" : "text-[#111111] hover:text-[#2457ff]"
     }`;
 
   return (
     <nav
-      className={`fixed top-0 left-0 w-full bg-[#050b1e]/85 backdrop-blur-md z-50 border-b border-white/10 transition-shadow ${
-        scrolled ? "shadow-sm" : ""
+      className={`fixed left-0 top-0 z-50 w-full border-b border-[#111111] bg-[#f3eee3]/90 backdrop-blur-md transition-shadow ${
+        scrolled ? "shadow-[0_4px_0_rgba(17,17,17,0.08)]" : ""
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          {/* Logo */}
-          <a href="#home" aria-label="Kembali ke atas" className="flex-shrink-0 font-extrabold text-2xl text-blue-400 tracking-wider">
-            F<span className="text-slate-100">H.</span>
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex h-16 items-center justify-between gap-6">
+          <a href="#home" aria-label="Kembali ke atas" className="shrink-0 text-xl font-black tracking-tight text-[#111111]">
+            FALAAH <sup className="font-mono text-[10px] font-semibold tracking-normal">©2026</sup>
           </a>
 
-          {/* Menu Desktop */}
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden items-center gap-7 md:flex">
             {menuItems.map((item) => (
               <a key={item.id} href={`#${item.id}`} className={linkClass(item.id)}>
                 {item.name}
                 <span
-                  className={`absolute left-0 -bottom-0.5 h-0.5 bg-blue-400 rounded-full transition-all duration-300 ${
+                  className={`absolute -bottom-0.5 left-0 h-0.5 bg-[#2457ff] transition-all duration-300 ${
                     active === item.id ? "w-full" : "w-0"
                   }`}
                 ></span>
               </a>
             ))}
+          </div>
+
+          <div className="hidden items-center gap-5 lg:flex">
+            <span className="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.16em]">
+              <span className="h-2 w-2 rounded-full bg-[#2457ff]"></span>
+              Jakarta, ID
+            </span>
             <a
               href="#contact"
-              className="ml-2 px-5 py-2 rounded-xl bg-blue-500 text-white text-sm font-semibold shadow-md shadow-blue-500/40 hover:bg-blue-600 transition-all"
+              className="rounded-full bg-[#111111] px-5 py-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#2457ff]"
             >
               Hubungi Saya
             </a>
           </div>
 
-          {/* Hamburger HP */}
-          <div className="md:hidden flex items-center">
-            <button
-              onClick={() => setIsOpen(!isOpen)}
-              aria-label={isOpen ? "Tutup menu" : "Buka menu"}
-              aria-expanded={isOpen}
-              className="text-slate-300 hover:text-blue-400 focus:outline-none text-2xl w-10 h-10 flex items-center justify-center"
-            >
-              <i className={`fas ${isOpen ? "fa-times" : "fa-bars"}`}></i>
-            </button>
-          </div>
+          <button
+            onClick={() => setIsOpen(!isOpen)}
+            aria-label={isOpen ? "Tutup menu" : "Buka menu"}
+            aria-expanded={isOpen}
+            className="flex h-10 w-10 items-center justify-center text-2xl text-[#111111] md:hidden"
+          >
+            <i className={`fas ${isOpen ? "fa-times" : "fa-bars"}`}></i>
+          </button>
         </div>
       </div>
 
-      {/* Dropdown HP */}
       {isOpen && (
-        <div className="md:hidden bg-[#071022] border-t border-white/10 shadow-xl absolute w-full left-0">
-          <div className="px-4 pt-2 pb-6 space-y-2">
-            {menuItems.map((item) => (
+        <div className="absolute left-0 w-full border-t border-[#111111] bg-[#f3eee3] md:hidden">
+          <div className="px-4 py-3">
+            {menuItems.map((item, index) => (
               <a
                 key={item.id}
                 href={`#${item.id}`}
                 onClick={() => setIsOpen(false)}
-                className={`block px-4 py-3 text-base font-semibold rounded-xl transition-all ${
-                  active === item.id ? "text-blue-400 bg-blue-500/10" : "text-slate-300 hover:text-blue-400 hover:bg-blue-500/10"
+                className={`flex items-center justify-between border-b border-[#111111]/20 py-3.5 text-lg font-extrabold uppercase tracking-tight ${
+                  active === item.id ? "text-[#2457ff]" : "text-[#111111]"
                 }`}
               >
-                {item.name}
+                <span>{item.name}</span>
+                <span className="font-mono text-[11px]">0{index + 1} ↗</span>
               </a>
             ))}
             <a
               href="#contact"
               onClick={() => setIsOpen(false)}
-              className="block text-center mt-3 px-4 py-3 rounded-xl bg-blue-500 text-white font-semibold"
+              className="mt-4 block rounded-full bg-[#111111] px-4 py-3.5 text-center font-mono text-xs font-bold uppercase tracking-[0.14em] text-white"
             >
               Hubungi Saya
             </a>

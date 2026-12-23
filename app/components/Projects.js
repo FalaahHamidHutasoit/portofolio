@@ -2,9 +2,6 @@
 "use client";
 import { useState } from "react";
 
-// Badge teknologi: satu gaya netral supaya konsisten
-const badge = "bg-[#071022] text-slate-300 border border-white/10";
-
 const projectList = [
   {
     id: 1,
@@ -16,10 +13,26 @@ const projectList = [
     techs: ["CodeIgniter 4", "MySQL"],
     description:
       "Platform e-commerce yang dirancang khusus untuk penjualan dan manajemen katalog sparepart komputer. Dilengkapi pengelolaan inventaris yang efisien, pencarian produk dinamis, dan struktur database yang teroptimasi untuk performa tinggi.",
+    focus: "Katalog produk, inventaris, dan pencarian sparepart.",
+    learned: "Menyusun database produk dan alur pengelolaan katalog yang rapi.",
     links: { demo: "https://relaska.my.id/", github: "https://github.com/FalaahHamidHutasoit/relaska-computer" },
   },
   {
     id: 2,
+    icon: "fas fa-list-check",
+    coverText: "Taskly",
+    title: "Taskly — Task Management App",
+    bgGradient: "from-violet-600 to-indigo-800",
+    image: "",
+    techs: ["React Native", "Expo", "TypeScript", "Supabase"],
+    description:
+      "Aplikasi mobile untuk mengelola tugas harian dengan login dan register, dashboard, pencarian, filter status dan prioritas, kalender deadline, kategori berwarna, profil pengguna, serta tema terang dan gelap.",
+    focus: "Tugas, kategori, deadline, kalender, dan profil pengguna.",
+    learned: "Autentikasi Supabase, data per pengguna, dan pengelolaan state aplikasi mobile.",
+    links: { demo: "#", github: "https://github.com/FalaahHamidHutasoit/taskly-app" },
+  },
+  {
+    id: 3,
     icon: "fas fa-futbol",
     coverText: "Futsal Booking System",
     title: "Futsal Field Booking System",
@@ -28,10 +41,12 @@ const projectList = [
     techs: ["React", "Next.js", "Prisma ORM", "MySQL"],
     description:
       "Sistem manajemen komprehensif untuk pemesanan lapangan futsal, pengelolaan jadwal, dan pemrosesan pembayaran secara aman.",
+    focus: "Jadwal lapangan dan proses pemesanan futsal.",
+    learned: "Menghubungkan Next.js, Prisma ORM, dan MySQL dalam satu alur booking.",
     links: { demo: "#", github: "https://github.com/FalaahHamidHutasoit/Futsal-Web" },
   },
   {
-    id: 3,
+    id: 4,
     icon: "fas fa-cash-register",
     coverText: "Sistem POS",
     title: "Sistem Point of Sale (POS)",
@@ -40,10 +55,12 @@ const projectList = [
     techs: ["CodeIgniter 4", "MySQL"],
     description:
       "Aplikasi Point of Sale dan manajemen inventaris untuk operasional. Dilengkapi penanganan transaksi kasir, cetak struk otomatis, serta modul stock opname untuk melacak ketersediaan bahan baku dan riwayat keluar-masuk barang secara real-time.",
+    focus: "Transaksi kasir, stok barang, dan cetak struk.",
+    learned: "Menjaga data transaksi dan stok tetap sinkron saat barang keluar-masuk.",
     links: { demo: "#", github: "https://github.com/FalaahHamidHutasoit/Point-Of-Sale-System" },
   },
   {
-    id: 4,
+    id: 5,
     icon: "fas fa-wallet",
     coverText: "Finance Tracker",
     title: "Sistem Manajemen Kas & Keuangan",
@@ -52,10 +69,12 @@ const projectList = [
     techs: ["CodeIgniter 4", "MySQL"],
     description:
       "Aplikasi web cash management untuk mencatat pemasukan, melacak pengeluaran, dan menghitung saldo secara presisi. Mengimplementasikan struktur aplikasi yang solid dengan pelaporan transaksi komprehensif untuk memantau arus kas.",
+    focus: "Pemasukan, pengeluaran, dan saldo kas.",
+    learned: "Menyusun pencatatan transaksi agar arus kas mudah ditelusuri.",
     links: { demo: "#", github: "https://github.com/FalaahHamidHutasoit/Finance-Tracker" },
   },
   {
-    id: 5,
+    id: 6,
     icon: "fas fa-user-graduate",
     coverText: "Sistem Plotting Akademik",
     title: "Sistem Plotting Akademik Dosen dan Mahasiswa",
@@ -64,10 +83,12 @@ const projectList = [
     techs: ["PHP Native", "MySQL"],
     description:
       "Sistem informasi akademik berbasis web untuk mengotomatisasi pemetaan dosen pembimbing dengan mahasiswa. Menonjolkan efisiensi manipulasi database relasional dan pengelolaan data yang terstruktur.",
+    focus: "Pemetaan dosen pembimbing dengan mahasiswa.",
+    learned: "Mengolah relasi data akademik yang terstruktur di MySQL.",
     links: { demo: "#", github: "https://github.com/FalaahHamidHutasoit/Ploting-Dosen" },
   },
   {
-    id: 6,
+    id: 7,
     icon: "fas fa-newspaper",
     coverText: "Portal Berita",
     title: "Sistem Informasi Berita",
@@ -76,133 +97,100 @@ const projectList = [
     techs: ["PHP Native", "MySQL"],
     description:
       "Portal berita berbasis web dengan pengelolaan artikel (CRUD), kategorisasi konten, dan manajemen media melalui dashboard admin yang terintegrasi.",
+    focus: "Artikel, kategori, dan media portal berita.",
+    learned: "Mengelola konten lewat CRUD dan dashboard admin.",
     links: { demo: "#", github: "https://github.com/FalaahHamidHutasoit/Portal-Berita" },
   },
 ];
 
-// Layout bento per proyek (grid 12 kolom di lg):
-// baris 1: RELASKA 8 (horizontal) + Futsal 4 (tinggi)
-// baris 2: POS 4 + Finance 4 + Plotting 4
-// baris 3: Portal Berita 12 (horizontal penuh)
-const bentoLayout = {
-  1: { span: "md:col-span-2 lg:col-span-8", horizontal: false, coverWidth: "", tall: false },
-  2: { span: "lg:col-span-4", horizontal: false, coverWidth: "", tall: false },
-  3: { span: "lg:col-span-4", horizontal: false, coverWidth: "", tall: false },
-  4: { span: "lg:col-span-4", horizontal: false, coverWidth: "", tall: false },
-  5: { span: "lg:col-span-4", horizontal: false, coverWidth: "", tall: false },
-  6: { span: "md:col-span-2 lg:col-span-12", horizontal: true, coverWidth: "lg:w-3/5", tall: false },
-};
-
 export default function Projects() {
   const [showAll, setShowAll] = useState(false);
-  // Tampilan awal: RELASKA + 2 kartu bento berikutnya; semua 6 saat dibuka
   const displayedProjects = showAll ? projectList : projectList.slice(0, 3);
 
   return (
-    <section id="projects" className="py-24 bg-[#0a1730]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-12 gap-4">
-          <div>
-            <p className="font-mono text-xs sm:text-sm text-blue-400 tracking-wider mb-2">selected work</p>
-            <h2 className="text-4xl font-extrabold text-slate-100 mb-3">Projects</h2>
-            <p className="text-slate-400 mb-4 max-w-xl">Beberapa sistem yang pernah aku bangun, dari e-commerce sampai aplikasi kasir.</p>
-            <div className="w-20 h-1.5 bg-blue-500 rounded-full"></div>
+    <section id="projects" className="bg-[#f3eee3] py-20 sm:py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mb-12 grid gap-6 border-t-2 border-[#111111] pt-5 lg:grid-cols-12">
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#2457ff] lg:col-span-3">
+            03 — Selected Work
+          </p>
+          <div className="lg:col-span-9">
+            <div className="flex flex-wrap items-end justify-between gap-5">
+              <h2 className="text-5xl font-black uppercase leading-none tracking-[-0.045em] sm:text-7xl">
+                Projects<span className="text-[#2457ff]">.</span>
+              </h2>
+              <button
+                onClick={() => setShowAll(!showAll)}
+                className="rounded-full border border-[#111111] px-5 py-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] transition-colors hover:bg-[#111111] hover:text-white"
+              >
+                {showAll ? "Tampilkan Lebih Sedikit" : `Lihat Semua (${projectList.length})`} ↗
+              </button>
+            </div>
+            <p className="mt-5 max-w-2xl leading-relaxed text-[#45413a]">
+              Beberapa sistem yang pernah aku bangun, dari e-commerce dan aplikasi mobile sampai aplikasi kasir.
+            </p>
           </div>
-
-          <button
-            onClick={() => setShowAll(!showAll)}
-            className="text-blue-400 font-semibold hover:text-blue-300 flex items-center gap-2 group transition-colors cursor-pointer"
-          >
-            {showAll ? "Tampilkan Lebih Sedikit" : `Lihat Semua (${projectList.length})`}
-            <i className={`fas fa-arrow-right transform transition-transform ${showAll ? "-scale-x-100" : "group-hover:translate-x-1"}`}></i>
-          </button>
         </div>
 
-        {/* Grid bento 12 kolom */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6 lg:gap-8">
+        <div className="border-b-2 border-[#111111]">
           {displayedProjects.map((project) => {
             const hasDemo = project.links.demo !== "#";
             const hasGithub = project.links.github !== "#";
-            const layout = bentoLayout[project.id];
             const index = String(project.id).padStart(2, "0");
-            const chromeUrl = hasDemo
-              ? project.links.demo.replace(/^https?:\/\//, "")
-              : project.links.github.replace(/^https?:\/\//, "");
 
             return (
               <article
                 key={project.id}
-                className={`flex flex-col bg-[#0b1836] rounded-3xl overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.3)] border border-white/10 transition-all duration-300 hover:-translate-y-2 hover:border-blue-500/40 hover:shadow-[0_20px_50px_-15px_rgba(59,130,246,0.45)] ${layout.span} ${
-                  layout.horizontal ? "lg:flex-row" : ""
-                }`}
+                className="group grid gap-6 border-t border-[#111111] py-8 transition-colors hover:bg-[#f8f4ea] lg:grid-cols-12 lg:gap-8 lg:px-4"
               >
-                {/* Browser chrome bar + cover */}
-                <div className={`flex flex-col ${layout.horizontal ? layout.coverWidth + " lg:shrink-0" : ""}`}>
-                  <div className="flex items-center gap-2 px-4 py-2.5 bg-[#071022] border-b border-white/10">
-                    <span className="w-2.5 h-2.5 rounded-full bg-red-500/80 shrink-0"></span>
-                    <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80 shrink-0"></span>
-                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80 shrink-0"></span>
-                    <span className="ml-1 font-mono text-[11px] text-slate-400 truncate">{chromeUrl}</span>
-                  </div>
-
-                  {/* Cover: persegi panjang landscape 16:9, bukan memanjang ke bawah.
-                      Kalau horizontal (Portal Berita, tanpa gambar), cover mengisi penuh sisi kiri. */}
-                  <div
-                    className={`relative flex items-center justify-center overflow-hidden bg-gradient-to-br ${project.bgGradient} ${
-                      layout.horizontal ? "h-52 sm:h-60 lg:h-full lg:flex-1 lg:min-h-[280px]" : "w-full aspect-[16/9]"
-                    }`}
-                  >
-                    {project.image ? (
-                      <img src={project.image} alt={`Screenshot ${project.title}`} className="absolute inset-0 w-full h-full object-cover object-top" />
-                    ) : (
-                      <>
-                        <div
-                          className="absolute inset-0 opacity-20"
-                          style={{ backgroundImage: "radial-gradient(#fff 1px, transparent 1px)", backgroundSize: "20px 20px" }}
-                        ></div>
-                        <i className={`${project.icon} absolute -right-4 -bottom-6 text-[9rem] text-white/15`}></i>
-                        <div className="relative text-center px-6 py-8">
-                          <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-white/20 backdrop-blur-sm border border-white/30 flex items-center justify-center text-white text-3xl">
-                            <i className={project.icon}></i>
-                          </div>
-                          <h3 className="text-2xl sm:text-3xl font-bold text-white tracking-wide">{project.coverText}</h3>
-                        </div>
-                      </>
-                    )}
-                    {/* Nomor indeks bento */}
-                    <span className="absolute top-3 right-4 font-mono text-4xl font-bold text-white/25 select-none">{index}</span>
-                    {hasDemo && (
-                      <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#071022]/90 text-emerald-400 text-xs font-bold flex items-center gap-1.5 border border-emerald-500/30">
-                        <span className="w-2 h-2 rounded-full bg-emerald-500"></span> Live
-                      </span>
-                    )}
-                  </div>
+                <div className="flex items-start justify-between lg:col-span-1">
+                  <span className="font-mono text-sm font-bold text-[#2457ff]">{index}</span>
+                  {hasDemo && (
+                    <span className="rounded-full bg-[#2457ff] px-2.5 py-1 font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-white lg:hidden">
+                      Live
+                    </span>
+                  )}
                 </div>
 
-                {/* Body */}
-                <div className="flex flex-col flex-1 p-7 sm:p-9">
-                  <div className="flex flex-wrap gap-2 mb-4">
+                <div className="lg:col-span-6">
+                  <div className="mb-4 flex flex-wrap gap-2">
                     {project.techs.map((tech) => (
-                      <span key={tech} className={`px-3 py-1 rounded-full text-xs font-semibold ${badge}`}>
+                      <span key={tech} className="rounded-full border border-[#111111]/50 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.1em]">
                         {tech}
                       </span>
                     ))}
+                    {hasDemo && (
+                      <span className="hidden rounded-full bg-[#2457ff] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.1em] text-white lg:inline-block">
+                        Live
+                      </span>
+                    )}
                   </div>
 
-                  <h4 className="text-xl sm:text-2xl font-bold text-slate-100 mb-3">{project.title}</h4>
-                  <p className="text-slate-400 leading-relaxed text-[15px] mb-8">{project.description}</p>
+                  <h3 className="max-w-2xl text-3xl font-black uppercase leading-[0.98] tracking-[-0.035em] transition-colors group-hover:text-[#2457ff] sm:text-4xl">
+                    {project.title}
+                  </h3>
+                  <p className="mt-4 max-w-2xl leading-relaxed text-[#45413a]">{project.description}</p>
 
-                  {/* Tombol berlabel */}
-                  <div className="mt-auto flex flex-wrap gap-3">
+                  <div className="mt-6 grid gap-4 border-t border-[#111111]/30 pt-5 sm:grid-cols-2">
+                    <div>
+                      <p className="mb-1 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#2457ff]">Fokus</p>
+                      <p className="text-sm leading-relaxed">{project.focus}</p>
+                    </div>
+                    <div>
+                      <p className="mb-1 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#2457ff]">Dipelajari</p>
+                      <p className="text-sm leading-relaxed">{project.learned}</p>
+                    </div>
+                  </div>
+
+                  <div className="mt-7 flex flex-wrap gap-3">
                     {hasDemo && (
                       <a
                         href={project.links.demo}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="px-5 py-2.5 rounded-xl bg-blue-500 text-white text-sm font-semibold hover:bg-blue-600 transition-colors flex items-center gap-2 shadow-lg shadow-blue-500/30"
+                        className="rounded-full bg-[#111111] px-5 py-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#2457ff]"
                       >
-                        <i className="fas fa-external-link-alt text-xs"></i> Live Demo
+                        Live Demo ↗
                       </a>
                     )}
                     {hasGithub && (
@@ -210,11 +198,38 @@ export default function Projects() {
                         href={project.links.github}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="px-5 py-2.5 rounded-xl bg-[#071022] text-slate-100 text-sm font-semibold border border-white/10 hover:border-blue-500 hover:text-blue-300 transition-all flex items-center gap-2"
+                        className="rounded-full border border-[#111111] px-5 py-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.12em] transition-colors hover:bg-[#111111] hover:text-white"
                       >
-                        <i className="fab fa-github"></i> Source Code
+                        <i className="fab fa-github mr-2"></i>Source Code
                       </a>
                     )}
+                  </div>
+                </div>
+
+                <div className="lg:col-span-5">
+                  <div className={`relative aspect-[16/10] overflow-hidden border border-[#111111] bg-gradient-to-br ${project.bgGradient} shadow-[6px_6px_0_rgba(17,17,17,0.9)] transition-transform duration-300 group-hover:-translate-y-1`}>
+                    {project.image ? (
+                      <img
+                        src={project.image}
+                        alt={`Screenshot ${project.title}`}
+                        className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                    ) : (
+                      <>
+                        <div
+                          className="absolute inset-0 opacity-20"
+                          style={{ backgroundImage: "radial-gradient(#fff 1px, transparent 1px)", backgroundSize: "20px 20px" }}
+                        ></div>
+                        <i className={`${project.icon} absolute -bottom-8 -right-3 text-[10rem] text-white/15`}></i>
+                        <div className="relative flex h-full flex-col items-center justify-center px-6 text-center text-white">
+                          <span className="mb-4 flex h-16 w-16 items-center justify-center rounded-full border border-white/50 bg-white/15 text-3xl backdrop-blur-sm">
+                            <i className={project.icon}></i>
+                          </span>
+                          <p className="text-2xl font-black uppercase tracking-tight sm:text-3xl">{project.coverText}</p>
+                        </div>
+                      </>
+                    )}
+                    <span className="absolute right-4 top-3 font-mono text-4xl font-black text-white/30">{index}</span>
                   </div>
                 </div>
               </article>

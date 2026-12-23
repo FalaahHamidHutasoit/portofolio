@@ -10,7 +10,7 @@ import BackToTop from "./components/BackToTop";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#050b1e] text-slate-200">
+    <main className="min-h-screen bg-[#f3eee3] text-[#111111]">
       <Navbar />
       <Hero />
       <TechStack />

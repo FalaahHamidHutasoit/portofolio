@@ -15,8 +15,8 @@ export default function BackToTop() {
     <a
       href="#home"
       aria-label="Kembali ke atas"
-      className={`fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full bg-blue-500 text-white shadow-lg shadow-blue-500/40 flex items-center justify-center hover:bg-blue-600 hover:-translate-y-1 transition-all duration-300 ${
-        show ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4 pointer-events-none"
+      className={`fixed bottom-6 right-6 z-40 flex h-12 w-12 items-center justify-center rounded-full border border-[#111111] bg-[#2457ff] text-white shadow-[4px_4px_0_#111111] transition-all duration-300 hover:-translate-y-1 ${
+        show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
       }`}
     >
       <i className="fas fa-arrow-up"></i>

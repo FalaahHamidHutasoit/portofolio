@@ -7,12 +7,7 @@ export default function Certificates() {
   const [selectedCert, setSelectedCert] = useState(null);
   const [modalImgFailed, setModalImgFailed] = useState(false);
 
-  // Reset status gambar setiap kali sertifikat yang dibuka berubah
-  useEffect(() => {
-    setModalImgFailed(false);
-  }, [selectedCert]);
 
-  // Tutup modal dengan tombol Escape
   useEffect(() => {
     const onKey = (e) => e.key === "Escape" && setSelectedCert(null);
     window.addEventListener("keydown", onKey);
@@ -26,7 +21,6 @@ export default function Certificates() {
       issuer: "Lembaga Sertifikasi / BNSP",
       date: "2025",
       icon: "fas fa-database",
-      bgColor: "bg-blue-500/10 text-blue-400 border-blue-500/20",
       description: "Sertifikasi profesional yang memvalidasi kompetensi dalam merancang arsitektur database, optimasi query, manajemen penyimpanan, serta memastikan keamanan data pada sistem aplikasi.",
       image: "/cert-db.jpg" 
     },
@@ -37,7 +31,6 @@ export default function Certificates() {
       issuer: "Lembaga Sertifikasi/ BNSP",
       date: "2024",
       icon: "fas fa-laptop-house",
-      bgColor: "bg-cyan-500/10 text-cyan-400 border-cyan-500/20",
       description: "Sertifikasi kompetensi yang membuktikan keahlian teknis dalam pengoperasian sistem komputer, manajemen berkas, efisiensi kerja digital, dan pemecahan masalah dasar pada perangkat keras & lunak.",
       image: "/sertifikat TOK.jpg"
     },
@@ -48,134 +41,137 @@ export default function Certificates() {
       issuer: "Politeknik LP3I Jakarta",
       date: "Juli 2026",
       icon: "fas fa-chalkboard-teacher", // Icon guru/presenter
-      bgColor: "bg-cyan-500/10 text-cyan-400 border-cyan-500/20",
       description: "Berpartisipasi aktif sebagai 'Member of Presenter' dalam ajang International Conference on Business, Economics, Technology, and Social (IC-BESTS) 2026. Pengalaman ini membuktikan kemampuan komunikasi profesional, public speaking, serta pemahaman komprehensif terhadap wawasan teknologi dan akademik global.",
       image: "/FALAAH HAMID HUTASOIT Member certificate_page-0001.jpg" // Ganti nama file ini sesuai dengan foto sertifikat yang kamu simpan di folder public
     }
   ];
 
   return (
-    <section id="certificates" className="py-24 bg-[#050b1e] relative overflow-hidden">
-      <div className="absolute bottom-0 left-0 w-80 h-80 bg-blue-600/10 rounded-full filter blur-3xl opacity-70 pointer-events-none"></div>
-
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        <div className="text-center mb-16">
-          <h2 className="text-4xl font-extrabold text-slate-100 mb-4 tracking-tight">Sertifikat & Lisensi</h2>
-          <p className="text-slate-400">Kredensial profesional untuk memvalidasi keahlian dan kompetensi teknis.</p>
-          <div className="w-16 h-1 bg-blue-500 mx-auto rounded-full mt-6"></div>
+    <section id="certificates" className="bg-[#ebe3d2] py-20 sm:py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mb-12 grid gap-6 border-t-2 border-[#111111] pt-5 lg:grid-cols-12">
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#2457ff] lg:col-span-3">
+            04 — Credentials
+          </p>
+          <div className="lg:col-span-9">
+            <h2 className="text-4xl font-black uppercase leading-none tracking-[-0.04em] sm:text-6xl">
+              Sertifikat & <span className="text-[#2457ff]">Lisensi</span>
+            </h2>
+            <p className="mt-5 max-w-2xl leading-relaxed text-[#45413a]">
+              Kredensial profesional untuk memvalidasi keahlian dan kompetensi teknis.
+            </p>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {certificatesList.map((cert) => (
-            <motion.div
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+          {certificatesList.map((cert, index) => (
+            <motion.article
               key={cert.id}
-              initial={{ y: 40, opacity: 0 }}
+              initial={{ y: 32, opacity: 0 }}
               whileInView={{ y: 0, opacity: 1 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: cert.id * 0.1 }}
-              className="bg-[#0b1836] rounded-[2rem] p-8 border border-white/10 shadow-[0_4px_20px_rgba(0,0,0,0.2)] hover:shadow-[0_20px_40px_-15px_rgba(59,130,246,0.35)] hover:border-blue-500/40 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group cursor-pointer"
-              onClick={() => setSelectedCert(cert)} 
+              transition={{ duration: 0.55, delay: index * 0.1 }}
+              className="group flex cursor-pointer flex-col border border-[#111111] bg-[#f8f4ea] transition-all duration-300 hover:-translate-y-1 hover:shadow-[8px_8px_0_#2457ff]"
+              onClick={() => { setModalImgFailed(false); setSelectedCert(cert); }}
             >
-              <div>
-                {/* Thumbnail sertifikat (otomatis disembunyikan kalau gambar tidak ditemukan) */}
-                <div className="relative -mx-8 -mt-8 mb-6 h-44 overflow-hidden rounded-t-[2rem] bg-[#071022]">
-                  <img
-                    src={cert.image}
-                    alt={`Sertifikat ${cert.title}`}
-                    loading="lazy"
-                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                    onError={(e) => { e.currentTarget.parentElement.style.display = "none"; }}
-                  />
-                </div>
+              <div className="relative flex h-44 items-center justify-center overflow-hidden border-b border-[#111111] bg-[#ddd4c3]">
+                <span className="flex h-16 w-16 items-center justify-center rounded-full border border-[#111111]/40 text-3xl text-[#2457ff]">
+                  <i className={cert.icon}></i>
+                </span>
+                <img
+                  src={cert.image}
+                  alt={`Sertifikat ${cert.title}`}
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                  onError={(e) => { e.currentTarget.style.display = "none"; }}
+                />
+                <span className="absolute left-4 top-4 bg-[#f3eee3] px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.14em]">
+                  0{index + 1}
+                </span>
+              </div>
 
-                <div className="flex justify-between items-start mb-6">
-                  <div className={`w-14 h-14 rounded-2xl ${cert.bgColor} border flex items-center justify-center text-2xl shadow-sm transition-transform duration-300 group-hover:scale-110`}>
+              <div className="flex flex-1 flex-col p-6 sm:p-7">
+                <div className="mb-6 flex items-start justify-between gap-4">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-full border border-[#111111] text-xl text-[#2457ff]">
                     <i className={cert.icon}></i>
-                  </div>
-                  <span className="px-3 py-1 bg-[#071022] border border-white/10 rounded-full text-xs font-semibold text-slate-400 tracking-wide">
+                  </span>
+                  <span className="rounded-full border border-[#111111] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.12em]">
                     {cert.date}
                   </span>
                 </div>
 
-                <h3 className="text-xl font-bold text-slate-100 mb-1 group-hover:text-blue-400 transition-colors">
+                <h3 className="text-xl font-black uppercase leading-tight tracking-tight transition-colors group-hover:text-[#2457ff]">
                   {cert.title}
                 </h3>
-                <p className="text-sm font-medium text-blue-400 mb-4 flex items-center gap-1.5">
+                <p className="mb-4 mt-2 flex items-center gap-1.5 text-sm font-bold text-[#2457ff]">
                   <i className="fas fa-award text-xs"></i> {cert.issuer}
                 </p>
+                <p className="text-sm leading-relaxed text-[#45413a]">{cert.description}</p>
 
-                <p className="text-slate-400 leading-relaxed text-[14px]">
-                  {cert.description}
-                </p>
+                <div className="mt-auto flex items-center justify-between border-t border-[#111111]/30 pt-5 font-mono text-[10px] font-bold uppercase tracking-[0.16em]">
+                  <span>Lihat sertifikat</span>
+                  <span className="text-base transition-transform group-hover:translate-x-1 group-hover:-translate-y-1">↗</span>
+                </div>
               </div>
-
-              <div className="mt-8 pt-4 border-t border-white/10 flex justify-end">
-                <span className="text-xs font-bold text-slate-400 group-hover:text-blue-400 transition-colors flex items-center gap-1">
-                  Lihat sertifikat <i className="fas fa-eye ml-1"></i>
-                </span>
-              </div>
-            </motion.div>
+            </motion.article>
           ))}
         </div>
       </div>
 
-      {/* --- BAGIAN MODAL POP-UP --- */}
       <AnimatePresence>
         {selectedCert && (
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-900/80 backdrop-blur-sm"
-            onClick={() => setSelectedCert(null)} // Tutup modal jika area luar diklik
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#111111]/80 p-4 backdrop-blur-sm sm:p-6"
+            onClick={() => setSelectedCert(null)}
           >
-            <motion.div 
-              initial={{ scale: 0.9, y: 20 }}
+            <motion.div
+              initial={{ scale: 0.94, y: 20 }}
               animate={{ scale: 1, y: 0 }}
-              exit={{ scale: 0.9, y: 20 }}
-              transition={{ type: "spring", bounce: 0.4, duration: 0.6 }}
-              className="relative w-full max-w-4xl bg-[#0b1836] rounded-2xl overflow-hidden shadow-2xl border border-white/10"
-              onClick={(e) => e.stopPropagation()} // Supaya kalau gambarnya diklik, modal nggak tertutup
+              exit={{ scale: 0.94, y: 20 }}
+              transition={{ type: "spring", bounce: 0.25, duration: 0.55 }}
+              className="relative w-full max-w-4xl overflow-hidden border border-[#111111] bg-[#f3eee3] shadow-[10px_10px_0_#2457ff]"
+              onClick={(e) => e.stopPropagation()}
             >
-              {/* Tombol Close (X) */}
-              <button 
+              <button
                 onClick={() => setSelectedCert(null)}
-                aria-label="Tutup" className="absolute top-4 right-4 z-10 w-10 h-10 bg-black/50 hover:bg-red-500 text-white rounded-full flex items-center justify-center transition-colors duration-300"
+                aria-label="Tutup"
+                className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-[#111111] text-white transition-colors hover:bg-[#2457ff]"
               >
-                <i className="fas fa-times text-lg"></i>
+                <i className="fas fa-times"></i>
               </button>
 
-              {/* Tempat Gambar Sertifikat */}
-              <div className="w-full h-auto max-h-[80vh] overflow-y-auto p-2 bg-[#071022] flex items-center justify-center">
+              <div className="flex max-h-[80vh] w-full items-center justify-center overflow-y-auto bg-[#ddd4c3] p-2">
                 {modalImgFailed ? (
-                  <div className="w-full min-h-[280px] flex flex-col items-center justify-center gap-3 px-6 py-12 text-center">
-                    <div className="w-16 h-16 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-3xl text-blue-400">
+                  <div className="flex min-h-[280px] w-full flex-col items-center justify-center gap-3 px-6 py-12 text-center">
+                    <div className="flex h-16 w-16 items-center justify-center rounded-full border border-[#111111] text-3xl text-[#2457ff]">
                       <i className="fas fa-image"></i>
                     </div>
-                    <p className="text-base font-semibold text-slate-100">Gambar sertifikat belum diunggah</p>
-                    <p className="text-sm text-slate-400 max-w-sm">File gambar untuk sertifikat ini belum diunggah, jadi belum bisa ditampilkan di sini.</p>
+                    <p className="text-base font-bold">Gambar sertifikat belum diunggah</p>
+                    <p className="max-w-sm text-sm text-[#6b665c]">File gambar untuk sertifikat ini belum diunggah, jadi belum bisa ditampilkan di sini.</p>
                   </div>
                 ) : (
                   <img
                     src={selectedCert.image}
                     alt={selectedCert.title}
-                    className="w-full h-auto object-contain rounded-xl"
+                    className="h-auto w-full object-contain"
                     onError={() => setModalImgFailed(true)}
                   />
                 )}
               </div>
-              
-              {/* Keterangan di bawah gambar */}
-              <div className="p-4 bg-[#0b1836] border-t border-white/10 text-center">
-                <h4 className="text-lg font-bold text-slate-100">{selectedCert.title}</h4>
-                <p className="text-sm text-slate-400">{selectedCert.issuer} • {selectedCert.date}</p>
+
+              <div className="border-t border-[#111111] p-5 text-center">
+                <h4 className="text-lg font-black uppercase tracking-tight">{selectedCert.title}</h4>
+                <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-[#6b665c]">
+                  {selectedCert.issuer} • {selectedCert.date}
+                </p>
               </div>
             </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
-
     </section>
   );
 }
