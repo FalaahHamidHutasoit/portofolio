@@ -12,10 +12,10 @@ const GITHUB = "https://github.com/FalaahHamidHutasoit";
 // Topik tinggal ketuk — ngisi subject + pembuka pesan otomatis,
 // jadi orang nggak bingung mau nulis apa dulu.
 const TOPICS = [
-  { label: "Magang", subject: "Tawaran magang", starter: "Halo Falaah, aku mau nawarin kesempatan magang. " },
-  { label: "Proyek / Freelance", subject: "Tawaran proyek", starter: "Halo Falaah, aku punya proyek dan mau diskusi dulu. " },
-  { label: "Kolaborasi", subject: "Kolaborasi", starter: "Halo Falaah, aku mau ajak kolaborasi. " },
-  { label: "Sekadar nyapa", subject: "Sekadar nyapa", starter: "Halo Falaah, aku lihat portofoliomu dan mau nyapa aja. " },
+  { label: "Magang", subject: "Tawaran magang", starter: "Halo Falaah, saya ingin menawarkan kesempatan magang. " },
+  { label: "Proyek / Freelance", subject: "Tawaran proyek", starter: "Halo Falaah, saya punya proyek dan ingin berdiskusi terlebih dahulu. " },
+  { label: "Kolaborasi", subject: "Kolaborasi", starter: "Halo Falaah, saya ingin mengajak kolaborasi. " },
+  { label: "Sekadar menyapa", subject: "Sekadar menyapa", starter: "Halo Falaah, saya melihat portofolio kamu dan ingin menyapa. " },
 ];
 
 export default function Contact() {
@@ -39,7 +39,7 @@ export default function Contact() {
   const buildText = () =>
     `Halo Falaah, saya ${form.name || "(nama)"}.\n\n` +
     `${form.subject ? `Topik: ${form.subject}\n\n` : ""}` +
-    `${form.message || "Saya ingin ngobrol soal..."}`;
+    `${form.message || "Saya ingin berdiskusi tentang..."}`;
 
   const sendWhatsApp = (e) => {
     e.preventDefault();
@@ -60,15 +60,15 @@ export default function Contact() {
       <div className="mx-auto w-full max-w-7xl flex-grow px-4 pb-20 pt-20 sm:px-6 sm:pt-24 lg:px-8">
         <div className="mb-12 grid gap-6 border-t-2 border-[#111111] pt-5 lg:mb-16 lg:grid-cols-12">
           <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#2457ff] lg:col-span-3">
-            05 — Hubungi saya
+            06 — Hubungi saya
           </p>
           <div className="lg:col-span-9">
             <h2 className="max-w-4xl text-4xl font-black leading-[0.98] tracking-[-0.04em] sm:text-6xl">
-              Ngobrol dulu, <span className="text-[#2457ff]">nggak harus jadi proyek.</span>
+              Ngobrol dulu, <span className="text-[#2457ff]">tidak harus jadi proyek.</span>
             </h2>
             <p className="mt-5 max-w-2xl leading-relaxed text-[#45413a]">
-              Punya tawaran magang, ide proyek, atau sekadar mau nanya soal code? Chat aja — nggak ada
-              kewajiban, nggak ada formalitas. Kalau cocok baru lanjut, kalau nggak ya udah, tetap kenalan.
+              Punya tawaran magang, ide proyek, atau sekadar ingin bertanya soal code? Silakan chat — tidak ada
+              kewajiban dan tidak ada formalitas. Kalau cocok, kita lanjut; kalau tidak, tetap bisa berkenalan.
             </p>
           </div>
         </div>
@@ -82,7 +82,7 @@ export default function Contact() {
             className="flex flex-col gap-6 lg:col-span-5"
           >
             <a
-              href={`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("Halo Falaah, aku lihat portofoliomu!")}`}
+              href={`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("Halo Falaah, saya melihat portofolio kamu!")}`}
               target="_blank"
               rel="noopener noreferrer"
               className="group block border border-[#111111] bg-[#111111] p-6 text-[#f3eee3] shadow-[8px_8px_0_#2457ff] transition-transform hover:-translate-y-1 sm:p-7"
@@ -109,7 +109,7 @@ export default function Contact() {
                 </span>
                 <span className="min-w-0">
                   <span className="block font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#6b665c]">
-                    Email — kalau mau yang formal
+                    Email — untuk keperluan formal
                   </span>
                   <span className="block break-all text-sm font-bold group-hover:text-[#2457ff] sm:text-base">{EMAIL}</span>
                 </span>
@@ -126,7 +126,7 @@ export default function Contact() {
               </div>
 
               <div className="mt-5 flex items-center gap-3 border-t border-[#111111]/25 pt-5">
-                <span className="text-sm text-[#45413a]">Mampir juga ke:</span>
+                <span className="text-sm text-[#45413a]">Temukan saya juga di:</span>
                 <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Falaah" className="flex h-10 w-10 items-center justify-center rounded-full border border-[#111111] transition-colors hover:bg-[#2457ff] hover:text-white">
                   <i className="fab fa-linkedin-in"></i>
                 </a>
@@ -137,11 +137,11 @@ export default function Contact() {
             </div>
 
             <div>
-              <p className="mb-3 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#6b665c]">Setelah lu chat:</p>
+              <p className="mb-3 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#6b665c]">Setelah kamu menghubungi saya:</p>
               <ol className="border-b border-[#111111]/40">
-                <li className="flex gap-4 border-t border-[#111111]/40 py-3 text-sm"><span className="font-mono font-bold text-[#2457ff]">01</span> Lu kirim pesan — lewat WA atau form di sebelah.</li>
-                <li className="flex gap-4 border-t border-[#111111]/40 py-3 text-sm"><span className="font-mono font-bold text-[#2457ff]">02</span> Gua balas, biasanya &lt; 24 jam.</li>
-                <li className="flex gap-4 border-t border-[#111111]/40 py-3 text-sm"><span className="font-mono font-bold text-[#2457ff]">03</span> Ngobrol santai dulu, lanjut kalau cocok.</li>
+                <li className="flex gap-4 border-t border-[#111111]/40 py-3 text-sm"><span className="font-mono font-bold text-[#2457ff]">01</span> Kamu kirim pesan — lewat WhatsApp atau form di samping.</li>
+                <li className="flex gap-4 border-t border-[#111111]/40 py-3 text-sm"><span className="font-mono font-bold text-[#2457ff]">02</span> Saya balas, biasanya &lt; 24 jam.</li>
+                <li className="flex gap-4 border-t border-[#111111]/40 py-3 text-sm"><span className="font-mono font-bold text-[#2457ff]">03</span> Kita ngobrol santai dulu, lalu lanjut kalau cocok.</li>
               </ol>
             </div>
           </motion.div>
@@ -153,8 +153,8 @@ export default function Contact() {
             transition={{ duration: 0.7, ease: "easeOut" }}
             className="border border-[#111111] bg-[#f8f4ea] p-6 shadow-[8px_8px_0_rgba(17,17,17,0.9)] sm:p-8 md:p-10 lg:col-span-7"
           >
-            <h3 className="text-2xl font-black uppercase tracking-tight">Atau tulis di sini, gua yang samperin</h3>
-            <p className="mb-7 mt-2 text-sm text-[#6b665c]">Pilih topiknya dulu, pesannya keisi sendiri — tinggal kirim.</p>
+            <h3 className="text-2xl font-black uppercase tracking-tight">Atau tulis di sini, saya yang akan menghubungi kamu</h3>
+            <p className="mb-7 mt-2 text-sm text-[#6b665c]">Pilih topiknya dulu, pesannya akan terisi otomatis — tinggal kirim.</p>
 
             <div className="mb-6 flex flex-wrap gap-2">
               {TOPICS.map((topic) => (
@@ -180,13 +180,13 @@ export default function Contact() {
             <form className="space-y-5" onSubmit={sendWhatsApp}>
               <div>
                 <label htmlFor="name" className="mb-2 block font-mono text-[10px] font-bold uppercase tracking-[0.18em]">Nama kamu</label>
-                <input id="name" name="name" type="text" value={form.name} onChange={handleChange} className={inputClass} placeholder="Siapa nih yang mau ngobrol?" required />
+                <input id="name" name="name" type="text" value={form.name} onChange={handleChange} className={inputClass} placeholder="Siapa nama kamu?" required />
               </div>
               <div>
                 <label htmlFor="message" className="mb-2 block font-mono text-[10px] font-bold uppercase tracking-[0.18em]">Pesan</label>
-                <textarea id="message" name="message" rows="4" value={form.message} onChange={handleChange} className={inputClass} placeholder="Halo Falaah, aku mau cerita soal..." required></textarea>
+                <textarea id="message" name="message" rows="4" value={form.message} onChange={handleChange} className={inputClass} placeholder="Halo Falaah, saya ingin bercerita soal..." required></textarea>
               </div>
-              <p className="text-xs text-[#6b665c]">Pesanmu nggak disimpan di mana-mana — langsung kebuka WhatsApp / email lu.</p>
+              <p className="text-xs text-[#6b665c]">Pesan kamu tidak disimpan di mana pun — langsung terbuka di WhatsApp / email kamu.</p>
 
               <div className="flex flex-col gap-3 sm:flex-row">
                 <button type="submit" className="flex-1 rounded-full bg-[#111111] py-4 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#2457ff]">

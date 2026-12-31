@@ -16,7 +16,7 @@ export default function TechStack() {
   return (
     <section className="w-full overflow-hidden border-y border-[#111111] bg-[#111111] py-5 text-[#f3eee3]">
       <p className="mb-4 text-center font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-white/50">
-        {"// stack yang gua pakai"}
+        {"// stack yang saya pakai"}
       </p>
 
       <div className="animate-marquee flex w-max items-center">

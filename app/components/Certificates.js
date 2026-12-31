@@ -8,6 +8,11 @@ export default function Certificates() {
   const [modalImgFailed, setModalImgFailed] = useState(false);
 
 
+  const openCert = (cert) => {
+    setModalImgFailed(false);
+    setSelectedCert(cert);
+  };
+
   useEffect(() => {
     const onKey = (e) => e.key === "Escape" && setSelectedCert(null);
     window.addEventListener("keydown", onKey);
@@ -51,7 +56,7 @@ export default function Certificates() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-12 grid gap-6 border-t-2 border-[#111111] pt-5 lg:grid-cols-12">
           <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#2457ff] lg:col-span-3">
-            04 — Credentials
+            05 — Credentials
           </p>
           <div className="lg:col-span-9">
             <h2 className="text-4xl font-black uppercase leading-none tracking-[-0.04em] sm:text-6xl">
@@ -71,8 +76,17 @@ export default function Certificates() {
               whileInView={{ y: 0, opacity: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.55, delay: index * 0.1 }}
-              className="group flex cursor-pointer flex-col border border-[#111111] bg-[#f8f4ea] transition-all duration-300 hover:-translate-y-1 hover:shadow-[8px_8px_0_#2457ff]"
-              onClick={() => { setModalImgFailed(false); setSelectedCert(cert); }}
+              role="button"
+              tabIndex={0}
+              aria-label={`Lihat sertifikat ${cert.title}`}
+              className="group flex cursor-pointer flex-col border border-[#111111] bg-[#f8f4ea] transition-all duration-300 hover:-translate-y-1 hover:shadow-[8px_8px_0_#2457ff] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2457ff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#ebe3d2]"
+              onClick={() => openCert(cert)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  openCert(cert);
+                }
+              }}
             >
               <div className="relative flex h-44 items-center justify-center overflow-hidden border-b border-[#111111] bg-[#ddd4c3]">
                 <span className="flex h-16 w-16 items-center justify-center rounded-full border border-[#111111]/40 text-3xl text-[#2457ff]">

@@ -6,6 +6,7 @@ const menuItems = [
   { name: "About", id: "about" },
   { name: "Skills", id: "skills" },
   { name: "Projects", id: "projects" },
+  { name: "Pengalaman", id: "experience" },
   { name: "Sertifikat", id: "certificates" },
 ];
 
@@ -52,7 +53,7 @@ export default function Navbar() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between gap-6">
           <a href="#home" aria-label="Kembali ke atas" className="shrink-0 text-xl font-black tracking-tight text-[#111111]">
-            FALAAH <sup className="font-mono text-[10px] font-semibold tracking-normal">©2026</sup>
+            FALAAH <sup className="font-mono text-[10px] font-semibold tracking-normal">©{new Date().getFullYear()}</sup>
           </a>
 
           <div className="hidden items-center gap-7 md:flex">

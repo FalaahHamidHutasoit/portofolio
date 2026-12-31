@@ -1,7 +1,7 @@
 export default function About() {
   const timeline = [
     { year: "Juli 2026", title: "Presenter, IC-BESTS International Conference", desc: "Presentasi di konferensi internasional, Politeknik LP3I Jakarta" },
-    { year: "2025", title: "Sertifikasi Database Administrator", desc: "Sertifikasi kompetensi BNSP — database yang gua pakai di proyek-proyek web gua" },
+    { year: "2025", title: "Sertifikasi Database Administrator", desc: "Sertifikasi kompetensi BNSP — database yang saya gunakan dalam proyek-proyek web saya" },
     { year: "2024", title: "Sertifikat TOK (Tenaga Operator Komputer)", desc: "Sertifikasi kompetensi BNSP" },
     { year: "Saat ini", title: "Manajemen Informatika", desc: "Politeknik LP3I Jakarta" },
   ];
@@ -9,15 +9,15 @@ export default function About() {
   const blocks = [
     {
       kicker: "Kenapa web + database",
-      text: "Gua paling betah di web karena hasilnya kelihatan langsung — tampilannya bisa dipakai orang, datanya rapi di belakang. Makanya sebagian besar proyek gua begitu: PHP / CodeIgniter 4 di belakang, MySQL di bawahnya, dari tampilan sampai database satu sistem yang utuh.",
+      text: "Saya paling nyaman di web karena hasilnya terlihat langsung — tampilannya bisa digunakan orang, datanya rapi di belakang. Karena itu, sebagian besar proyek saya dibangun begitu: PHP / CodeIgniter 4 di belakang, MySQL di bawahnya, dari tampilan sampai database sebagai satu sistem yang utuh.",
     },
     {
-      kicker: "Cara gua kerja",
-      text: "Gua mulai dari yang dipakai orang dulu: tampilannya enak dilihat, alurnya jelas. Baru ke belakangnya — logika aplikasi yang terstruktur, database yang rapi, dan sistem yang efisien serta aman. Web yang bagus buat gua bukan cuma kodenya jalan, tapi orang yang makai nggak bingung.",
+      kicker: "Cara saya bekerja",
+      text: "Saya mulai dari sisi yang digunakan orang terlebih dahulu: tampilan yang enak dilihat dan alur yang jelas. Setelah itu, saya masuk ke belakangnya — logika aplikasi yang terstruktur, database yang rapi, serta sistem yang efisien dan aman. Bagi saya, web yang bagus bukan hanya kodenya berjalan, tetapi juga tidak membingungkan penggunanya.",
     },
     {
-      kicker: "Lagi fokus ke apa",
-      text: "Sekarang gua mahasiswa Manajemen Informatika di Politeknik LP3I Jakarta, lagi mendalami web & mobile development dan database. Terbuka buat peluang kerja, proyek, atau kolaborasi — yang penting bisa belajar dan hasilnya kepakai beneran.",
+      kicker: "Fokus saya saat ini",
+      text: "Saat ini saya mahasiswa Manajemen Informatika di Politeknik LP3I Jakarta, sedang mendalami web & mobile development dan database. Saya terbuka untuk peluang kerja, proyek, atau kolaborasi — yang penting bisa belajar dan hasilnya benar-benar terpakai.",
     },
   ];
 
@@ -33,7 +33,7 @@ export default function About() {
               Developer yang suka ngulik sampai ke <span className="text-[#2457ff]">database-nya.</span>
             </h2>
             <p className="mt-5 max-w-2xl leading-relaxed text-[#45413a]">
-              Bukan cuma tampilan. Gua ngurusin sistemnya dari depan sampai belakang — dan itu yang bikin gua betah.
+              Bukan hanya tampilan. Saya menangani sistemnya dari depan sampai belakang — dan itu yang membuat saya betah.
             </p>
           </div>
         </div>
@@ -76,7 +76,7 @@ export default function About() {
             <div className="border border-[#111111] bg-[#111111] p-6 text-[#f3eee3] shadow-[8px_8px_0_#2457ff] sm:p-7">
               <p className="mb-2 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#7d9bff]">Sekarang</p>
               <p className="text-xl font-extrabold leading-tight">Mahasiswa MI — Politeknik LP3I Jakarta</p>
-              <p className="mt-2 text-sm leading-relaxed text-white/65">Terbuka buat peluang kerja, proyek, dan kolaborasi.</p>
+              <p className="mt-2 text-sm leading-relaxed text-white/65">Terbuka untuk peluang kerja, proyek, dan kolaborasi.</p>
             </div>
 
             <h3 className="mb-2 mt-10 font-mono text-[11px] font-bold uppercase tracking-[0.2em]">

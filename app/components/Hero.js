@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 export default function Hero() {
+  const currentYear = new Date().getFullYear();
   const socials = [
     { icon: "fab fa-github", label: "GitHub", href: "https://github.com/FalaahHamidHutasoit" },
     { icon: "fab fa-linkedin-in", label: "LinkedIn", href: "https://www.linkedin.com/in/falaah-hamid-hutasoit-b21b29323/" },
@@ -51,7 +52,7 @@ export default function Hero() {
               </div>
               <p className="hidden font-mono text-[11px] font-semibold uppercase leading-relaxed tracking-[0.18em] text-[#6b665c] sm:block">
                 Portfolio
-                <span className="block">2024 — 2026</span>
+                <span className="block">2024 — {currentYear}</span>
               </p>
             </div>
 
@@ -123,7 +124,7 @@ export default function Hero() {
         <div className="mt-16 border-t-2 border-[#111111]">
           <div className="flex items-center justify-between py-3 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] sm:text-[11px]">
             <span className="flex items-center gap-2"><span className="h-px w-5 bg-[#2457ff]"></span> Selected Work</span>
-            <span>(2024 — 2026)</span>
+            <span>(2024 — {currentYear})</span>
           </div>
           {selectedWork.map((work) => (
             <a

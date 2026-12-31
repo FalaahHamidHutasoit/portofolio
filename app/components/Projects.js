@@ -127,7 +127,7 @@ export default function Projects() {
               </button>
             </div>
             <p className="mt-5 max-w-2xl leading-relaxed text-[#45413a]">
-              Beberapa sistem yang pernah aku bangun, dari e-commerce dan aplikasi mobile sampai aplikasi kasir.
+              Beberapa sistem yang pernah saya bangun, dari e-commerce dan aplikasi mobile sampai aplikasi kasir.
             </p>
           </div>
         </div>
